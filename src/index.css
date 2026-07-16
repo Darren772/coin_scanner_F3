@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-900 text-slate-100 font-sans;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-400 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-600;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-800/60 backdrop-blur-sm border border-white/5 rounded-xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200 hover:border-white/10 hover:bg-surface-700/60;
+  }
+
+  .glow-green {
+    box-shadow: 0 0 20px rgba(12, 179, 109, 0.15);
+  }
+
+  .glow-green-strong {
+    box-shadow: 0 0 30px rgba(12, 179, 109, 0.25);
+  }
+
+  .table-row-pass {
+    @apply border-l-2 border-brand-500;
+  }
+
+  .table-row-dim {
+    @apply opacity-40 border-l-2 border-surface-500;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-medium px-4 py-2 rounded-lg
+           transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white font-medium px-4 py-2 rounded-lg
+           transition-all duration-200 active:scale-95;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white
+           transition-all duration-200 active:scale-95;
+  }
+
+  .input-field {
+    @apply bg-surface-700 border border-white/10 text-slate-100 rounded-lg px-3 py-2
+           focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/30
+           transition-colors duration-200 placeholder:text-slate-500;
+  }
+
+  .badge-scenario-A {
+    @apply bg-amber-500/15 text-amber-400 border border-amber-500/30;
+  }
+
+  .badge-scenario-B {
+    @apply bg-blue-500/15 text-blue-400 border border-blue-500/30;
+  }
+
+  .badge-scenario-C {
+    @apply bg-purple-500/15 text-purple-400 border border-purple-500/30;
+  }
+
+  .badge-scenario-D {
+    @apply bg-slate-500/15 text-slate-400 border border-slate-500/30;
+  }
+
+  .status-dot-green {
+    @apply w-2 h-2 rounded-full bg-brand-500;
+    box-shadow: 0 0 6px rgba(12, 179, 109, 0.6);
+  }
+
+  .status-dot-amber {
+    @apply w-2 h-2 rounded-full bg-amber-500;
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+  }
+
+  .status-dot-red {
+    @apply w-2 h-2 rounded-full bg-red-500;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.6);
+  }
+
+  .progress-bar {
+    @apply h-1 rounded-full bg-gradient-to-r from-brand-600 to-brand-400 transition-all duration-500;
+  }
+
+  .metric-card {
+    @apply glass-card p-5 flex flex-col gap-2;
+  }
+
+  .phase-badge-pass {
+    @apply text-xs font-medium px-2 py-0.5 rounded-full bg-brand-500/15 text-brand-400 border border-brand-500/30;
+  }
+
+  .phase-badge-fail {
+    @apply text-xs font-medium px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 border border-red-500/30;
+  }
+}
+
+@layer utilities {
+  .text-positive {
+    @apply text-brand-400;
+  }
+
+  .text-negative {
+    @apply text-red-400;
+  }
+
+  .text-neutral {
+    @apply text-slate-400;
+  }
+
+  .truncate-cell {
+    @apply overflow-hidden text-ellipsis whitespace-nowrap;
+  }
+
+  .animate-in {
+    animation: fadeInUp 0.3s ease-out forwards;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TradingView widget override */
+.tradingview-widget-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* Scan pulse animation for the scanning indicator */
+@keyframes scanPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.scan-pulse {
+  animation: scanPulse 1.5s ease-in-out infinite;
+}
+
+/* Number transition */
+.num-transition {
+  transition: all 0.3s ease-out;
+}
